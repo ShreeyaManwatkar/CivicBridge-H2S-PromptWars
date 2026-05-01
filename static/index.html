@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicBridge | Election Assistant for New Citizens</title>
+    <meta name="description" content="An interactive and accessible election assistant designed to help new citizens and first-time voters understand the US election process.">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-bridge-water"></i>
+                <h1>CivicBridge</h1>
+            </div>
+            <p class="subtitle">Demystifying the election process for new citizens.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Chat Interface -->
+            <section class="chat-section" aria-label="Chat with Assistant">
+                <div class="chat-window" id="chat-window" role="log" aria-live="polite">
+                    <div class="message assistant">
+                        <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="bubble">
+                            Welcome! I'm CivicBridge. I'm here to help you understand the US election process. Are you looking to register to vote, or do you have a question about a specific term like "Electoral College"?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <form id="chat-form" onsubmit="handleChatSubmit(event)">
+                        <label for="user-input" class="visually-hidden">Ask a question</label>
+                        <input type="text" id="user-input" placeholder="e.g., How do I register to vote?" required autocomplete="off">
+                        <button type="submit" id="send-btn" aria-label="Send message">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Timeline Visualizer (Hidden by default, shown when process is asked) -->
+            <section class="timeline-section hidden" id="timeline-section" aria-label="Your Election Timeline">
+                <h2><i class="fa-solid fa-route"></i> Your Process Timeline</h2>
+                <div class="timeline-container" id="timeline-container">
+                    <!-- Timeline items injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Thinking...</p>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
